@@ -12,16 +12,16 @@ const activarbtn = (botones) => botones.forEach(btn => btn.disabled = false);
 descartivarbtn(boton1);
 descartivarbtn(boton2);
 
+const bloqueJ1 = document.getElementById('bloque_j1');
+const bloqueJ2 = document.getElementById('bloque_j2')
+
 //secuencia de los botones, mi gran orgullo
-boton.addEventListener('click', function() {
-    if (boton.innerText === 'Resultados') {
-        calcular_resultado();
-    } else {
-        boton.innerText = 'Jugador 1';
-        setTimeout(()=> {
-            boton.disabled = true;
-            activarbtn(boton1);
-        }, 500);
+boton.addEventListener('click', function(){
+    if (boton.innerText === "¡A JUGAR!") {
+        activarbtn(boton1);
+        bloqueJ1.classList.toggle('border');
+        bloqueJ1.classList.toggle('border-success');
+        bloqueJ1.classList.toggle('rounded');
     }
 });
 
@@ -31,7 +31,13 @@ boton1.forEach(item => {
         boton.innerText = 'Jugador 2';
         setTimeout(() => {
             descartivarbtn(boton1);
+            bloqueJ1.classList.toggle('border');
+            bloqueJ1.classList.toggle('border-success');
+            bloqueJ1.classList.toggle('rounded');
             activarbtn(boton2);
+            bloqueJ2.classList.toggle('border');
+            bloqueJ2.classList.toggle('border-danger');
+            bloqueJ2.classList.toggle('rounded');
         }, 500);
     });
 });
@@ -40,11 +46,40 @@ boton2.forEach(item => {
     item.addEventListener('click', function(){
     seleccionj2 = item.innerText.toLowerCase();
         setTimeout(() => {
-            boton.innerText = 'Resultados';
-            boton.disabled = false;
+            boton.disabled = true;
             descartivarbtn(boton2);
+            bloqueJ2.classList.toggle('border');
+            bloqueJ2.classList.toggle('border-danger');
+            bloqueJ2.classList.toggle('rounded');
+            calcular_resultado();
+            boton.innerText = 'Jugador 1';
+            activarbtn(boton1);
+            bloqueJ1.classList.toggle('border');
+            bloqueJ1.classList.toggle('border-success');
+            bloqueJ1.classList.toggle('rounded');
         }, 500);
     });
+});
+
+//boton receteo de las variables
+document.getElementById('reiniciar').addEventListener('click', function reiniciar() {
+    seleccionj1 = null;
+    seleccionj2 = null;
+    contador_rondas = 0;
+    puntosj1 = 0;
+    puntosj2 = 0;
+    puntos_empate = 0;
+    tbody.innerHTML = "";
+    if (totalj1_tabla) totalj1_tabla.innerText = "";
+    if (totalj2_tabla) totalj2_tabla.innerText = "";
+    if (totalempate_tabla) totalempate_tabla.innerText = "";
+    boton.innerText = "¡A JUGAR!";
+    descartivarbtn(boton1);
+    descartivarbtn(boton2);
+    boton.disabled = false;
+    bloqueJ1.classList.toggle('border');
+    bloqueJ1.classList.toggle('border-success');
+    bloqueJ1.classList.toggle('rounded');
 });
 
 //asignacion de lugares donde tienen q salir los r4esultados de las variables, la constante es el lugar... seguro tiene un nombre...
@@ -122,23 +157,7 @@ function resetear_jugadas() {
 };
 */
 
-//boton receteo de las variables
-document.getElementById('reiniciar').addEventListener('click', function reiniciar() {
-    seleccionj1 = null;
-    seleccionj2 = null;
-    contador_rondas = 0;
-    puntosj1 = 0;
-    puntosj2 = 0;
-    puntos_empate = 0;
-    tbody.innerHTML = "";
-    if (totalj1_tabla) totalj1_tabla.innerText = "";
-    if (totalj2_tabla) totalj2_tabla.innerText = "";
-    if (totalempate_tabla) totalempate_tabla.innerText = "";
-    boton.innerText = "¡A JUGAR!";
-    descartivarbtn(boton1);
-    descartivarbtn(boton2);
-    boton.disabled = false;
-});
+
 
     //ancla al inicio
 document.getElementById('arriba').addEventListener('click', function() {
